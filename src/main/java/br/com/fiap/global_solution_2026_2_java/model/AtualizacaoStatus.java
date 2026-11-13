@@ -8,9 +8,11 @@ public class AtualizacaoStatus {
 
     @JsonProperty
     private int idAtualizacao;
-    private Ocorrencia ocorrencia;
-    private String status;
-    private String comentario;
+    private Ocorrencia idOcorrencia;
+    private int idOrgao;
+    private String statusAnterior;
+    private String statusNovo;
+    private String atualizacao;
     private LocalDateTime dataAtualizacao;
 
 
@@ -18,28 +20,40 @@ public class AtualizacaoStatus {
         this.idAtualizacao = idAtualizacao;
     }
 
-    public Ocorrencia getOcorrencia() {
-        return ocorrencia;
+    public Ocorrencia getIdOcorrencia() {
+        return idOcorrencia;
     }
 
-    public void setOcorrencia(Ocorrencia ocorrencia) {
-        this.ocorrencia = ocorrencia;
+    public void setIdOcorrencia(Ocorrencia idOcorrencia) {
+        this.idOcorrencia = idOcorrencia;
     }
 
-    public String getStatus() {
-        return status;
+    public void setIdOrgao(int idOrgao) {
+        this.idOrgao = idOrgao;
     }
 
-    public void setStatus(String status) {
-        this.status = status;
+    public String getStatusAnterior() {
+        return statusAnterior;
     }
 
-    public String getComentario() {
-        return comentario;
+    public void setStatusAnterior(String statusAnterior) {
+        this.statusAnterior = statusAnterior;
     }
 
-    public void setComentario(String comentario) {
-        this.comentario = comentario;
+    public String getStatusNovo() {
+        return statusNovo;
+    }
+
+    public void setStatusNovo(String statusNovo) {
+        this.statusNovo = statusNovo;
+    }
+
+    public String getAtualizacao() {
+        return atualizacao;
+    }
+
+    public void setAtualizacao(String atualizacao) {
+        this.atualizacao = atualizacao;
     }
 
     public LocalDateTime getDataAtualizacao() {
