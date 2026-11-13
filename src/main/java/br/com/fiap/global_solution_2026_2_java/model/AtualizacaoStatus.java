@@ -8,7 +8,7 @@ public class AtualizacaoStatus {
 
     @JsonProperty
     private int idAtualizacao;
-    private Ocorrencia idOcorrencia;
+    private int idOcorrencia;
     private int idOrgao;
     private String statusAnterior;
     private String statusNovo;
@@ -20,11 +20,11 @@ public class AtualizacaoStatus {
         this.idAtualizacao = idAtualizacao;
     }
 
-    public Ocorrencia getIdOcorrencia() {
+    public int getIdOcorrencia() {
         return idOcorrencia;
     }
 
-    public void setIdOcorrencia(Ocorrencia idOcorrencia) {
+    public void setIdOcorrencia(int idOcorrencia) {
         this.idOcorrencia = idOcorrencia;
     }
 

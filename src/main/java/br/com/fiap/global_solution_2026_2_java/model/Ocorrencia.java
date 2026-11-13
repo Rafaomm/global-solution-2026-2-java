@@ -6,21 +6,49 @@ import java.time.LocalDateTime;
 
 public class Ocorrencia {
 
-    @JsonProperty
     private int idOcorrencia;
+    private int idCidadao;
+    private Bairro bairro;
+    private Categoria categoria;
     private String titulo;
     private String descricao;
     private String endereco;
     private String status;
     @JsonProperty
     private LocalDateTime dataRegistro;
-    private int idCidadao;
-    private Bairro bairro;
-    private Categoria categoria;
+    private int qtdApoio;
 
+
+    public int getIdOcorrencia() {
+        return idOcorrencia;
+    }
 
     public void setIdOcorrencia(int idOcorrencia) {
         this.idOcorrencia = idOcorrencia;
+    }
+
+    public int getIdCidadao() {
+        return idCidadao;
+    }
+
+    public void setIdCidadao(int idCidadao) {
+        this.idCidadao = idCidadao;
+    }
+
+    public Bairro getBairro() {
+        return bairro;
+    }
+
+    public void setBairro(Bairro bairro) {
+        this.bairro = bairro;
+    }
+
+    public Categoria getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(Categoria categoria) {
+        this.categoria = categoria;
     }
 
     public String getTitulo() {
@@ -59,27 +87,11 @@ public class Ocorrencia {
         this.dataRegistro = dataRegistro;
     }
 
-    public int getIdCidadao() {
-        return idCidadao;
+    public int getQtdApoio() {
+        return qtdApoio;
     }
 
-    public void setIdCidadao(int idCidadao) {
-        this.idCidadao = idCidadao;
-    }
-
-    public Bairro getBairro() {
-        return bairro;
-    }
-
-    public void setBairro(Bairro bairro) {
-        this.bairro = bairro;
-    }
-
-    public Categoria getCategoria() {
-        return categoria;
-    }
-
-    public void setCategoria(Categoria categoria) {
-        this.categoria = categoria;
+    public void setQtdApoio(int qtdApoio) {
+        this.qtdApoio = qtdApoio;
     }
 }
