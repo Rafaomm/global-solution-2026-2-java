@@ -8,8 +8,9 @@ public class Apoio {
 
     @JsonProperty
     private int idApoio;
-    private Ocorrencia idOcorrencia;
+    private int idOcorrencia;
     private int idCidadao;
+    @JsonProperty
     private LocalDateTime dataApoio;
 
 
@@ -17,11 +18,11 @@ public class Apoio {
         this.idApoio = idApoio;
     }
 
-    public Ocorrencia getIdOcorrencia() {
+    public int getIdOcorrencia() {
         return idOcorrencia;
     }
 
-    public void setIdOcorrencia(Ocorrencia idOcorrencia) {
+    public void setIdOcorrencia(int idOcorrencia) {
         this.idOcorrencia = idOcorrencia;
     }
 
@@ -31,10 +32,6 @@ public class Apoio {
 
     public void setIdCidadao(int idCidadao) {
         this.idCidadao = idCidadao;
-    }
-
-    public LocalDateTime getDataApoio() {
-        return dataApoio;
     }
 
     public void setDataApoio(LocalDateTime dataApoio) {
