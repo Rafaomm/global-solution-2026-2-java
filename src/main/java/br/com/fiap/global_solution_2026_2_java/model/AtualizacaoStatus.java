@@ -6,7 +6,6 @@ import java.time.LocalDateTime;
 
 public class AtualizacaoStatus {
 
-    @JsonProperty
     private int idAtualizacao;
     private int idOcorrencia;
     private int idOrgao;
@@ -15,6 +14,9 @@ public class AtualizacaoStatus {
     private String atualizacao;
     private LocalDateTime dataAtualizacao;
 
+    public int getIdAtualizacao() {
+        return idAtualizacao;
+    }
 
     public void setIdAtualizacao(int idAtualizacao) {
         this.idAtualizacao = idAtualizacao;

@@ -6,13 +6,15 @@ import java.time.LocalDateTime;
 
 public class Apoio {
 
-    @JsonProperty
     private int idApoio;
     private int idOcorrencia;
     private int idCidadao;
     @JsonProperty
     private LocalDateTime dataApoio;
 
+    public int getIdApoio() {
+        return idApoio;
+    }
 
     public void setIdApoio(int idApoio) {
         this.idApoio = idApoio;
