@@ -75,9 +75,8 @@ public class OcorrenciaDao implements OcorrenciaRepositorio {
 
     public List<Ocorrencia> listaOcorrencias() {
         List<Ocorrencia> ocorrencias = new ArrayList<>();
-        String select = "SELECT * FROM tb_ocorrencia";
         try(Connection conexao = new ConnectionFactory().obterConexao();
-            PreparedStatement stmt = conexao.prepareStatement(select))
+            PreparedStatement stmt = conexao.prepareStatement(selectJoin))
         {
             ResultSet rs = stmt.executeQuery();
             while(rs.next()){
@@ -112,6 +111,7 @@ public class OcorrenciaDao implements OcorrenciaRepositorio {
             stmt.setString(4, o.getDescricao());
             stmt.setString(5, o.getEndereco());
             stmt.setInt(6, o.getIdOcorrencia());
+            stmt.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

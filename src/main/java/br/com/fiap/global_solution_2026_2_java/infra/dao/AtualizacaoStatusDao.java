@@ -88,7 +88,7 @@ public class AtualizacaoStatusDao implements AtualizacaoStatusRepositorio {
                 while (rs.next()) lista.add(mapear(rs));
             }
         } catch (SQLException e) {
-            throw new RuntimeException();
+            throw new RuntimeException(e);
         }
         return lista;
     }

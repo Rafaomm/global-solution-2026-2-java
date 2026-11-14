@@ -37,7 +37,7 @@ public class CidadaoDao implements CidadaoRepositorio {
 
     public void cadastrar(Cidadao cidadao) {
         String sqlInsert = "INSERT INTO tb_cidadao(nome, email, senha, id_bairro)" +
-                "VALUES(?,?,?,?,?)";
+                "VALUES(?,?,?,?)";
         try(Connection conexao = new ConnectionFactory().obterConexao();
             PreparedStatement inserir = conexao.prepareStatement(sqlInsert, new String[]{"id_cidadao"}))
         {
