@@ -76,9 +76,9 @@ public class OcorrenciaDao implements OcorrenciaRepositorio {
     public List<Ocorrencia> listaOcorrencias() {
         List<Ocorrencia> ocorrencias = new ArrayList<>();
         try(Connection conexao = new ConnectionFactory().obterConexao();
-            PreparedStatement stmt = conexao.prepareStatement(selectJoin))
+            PreparedStatement stmt = conexao.prepareStatement(selectJoin);
+            ResultSet rs = stmt.executeQuery())
         {
-            ResultSet rs = stmt.executeQuery();
             while(rs.next()){
                 ocorrencias.add(mapear(rs));
             }
