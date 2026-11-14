@@ -62,7 +62,6 @@ public class AtualizacaoStatusDao implements AtualizacaoStatusRepositorio {
         }
     }
 
-    @Override
     public AtualizacaoStatus buscarAtualizacaoStatus(int id) {
         String sql = "SELECT * FROM tb_atualizacao_status WHERE id_atualizacao = ?";
         try (Connection con = new ConnectionFactory().obterConexao();
@@ -76,7 +75,6 @@ public class AtualizacaoStatusDao implements AtualizacaoStatusRepositorio {
         }
     }
 
-    @Override
     public List<AtualizacaoStatus> listarPorOcorrencia(int idOcorrencia) {
         String sql = "SELECT * FROM tb_atualizacao_status " +
                 "WHERE id_ocorrencia = ? ORDER BY data_atualizacao, id_atualizacao";

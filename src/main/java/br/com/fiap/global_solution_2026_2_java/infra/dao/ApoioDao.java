@@ -20,7 +20,6 @@ public class ApoioDao implements ApoioRepositorio {
         return a;
     }
 
-    @Override
     public void registrar(Apoio apoio) {
         String sql = "INSERT INTO tb_apoio (id_ocorrencia, id_cidadao) VALUES (?, ?)";
         try (Connection con = new ConnectionFactory().obterConexao();
@@ -36,7 +35,6 @@ public class ApoioDao implements ApoioRepositorio {
         }
     }
 
-    @Override
     public Apoio buscarApoio(int id) {
         try (Connection con = new ConnectionFactory().obterConexao();
              PreparedStatement stmt = con.prepareStatement("SELECT * FROM tb_apoio WHERE id_apoio = ?")) {
@@ -49,12 +47,25 @@ public class ApoioDao implements ApoioRepositorio {
         }
     }
 
-    @Override
     public void remover(int id) {
         try (Connection con = new ConnectionFactory().obterConexao();
              PreparedStatement stmt = con.prepareStatement("DELETE FROM tb_apoio WHERE id_apoio = ?")) {
             stmt.setInt(1, id);
             stmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public boolean existe(int idOcorrencia, int idCidadao) {
+        String sql = "SELECT 1 FROM tb_apoio WHERE id_ocorrencia = ? AND id_cidadao = ?";
+        try (Connection con = new ConnectionFactory().obterConexao();
+             PreparedStatement stmt = con.prepareStatement(sql)) {
+            stmt.setInt(1, idOcorrencia);
+            stmt.setInt(2, idCidadao);
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next();
+            }
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
