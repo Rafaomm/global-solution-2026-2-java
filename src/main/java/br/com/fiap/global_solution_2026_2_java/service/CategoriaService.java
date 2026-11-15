@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 public class CategoriaService {
 
@@ -22,7 +23,7 @@ public class CategoriaService {
     public Categoria buscar(int id) {
         Categoria categoria = repositorio.buscarCategoria(id);
         if (categoria == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Categoria nao encontrada: " + id);
+            throw new NoSuchElementException("Categoria nao encontrada: " + id);
         }
         return categoria;
     }

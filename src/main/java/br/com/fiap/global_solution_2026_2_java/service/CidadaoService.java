@@ -6,6 +6,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.NoSuchElementException;
+
 public class CidadaoService {
 
     private final CidadaoRepositorio repositorio;
@@ -19,30 +21,30 @@ public class CidadaoService {
 
     public void cadastroCidadao(Cidadao c) {
         if(c.getNomeCidadao() == null || c.getNomeCidadao().isBlank()){
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Nome obrigatório!");
+            throw new IllegalArgumentException("Nome obrigatório!");
         }
         else if(c.getEmailCidadao() == null || !c.getEmailCidadao().contains("@")){
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Preencha um email válido!");
+            throw new IllegalArgumentException("Preencha um email válido!");
         }
         else if(c.getSenha() == null || c.getSenha().length() < 6){
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A senha preecisa de no mínimo 6 caracteres!");
+            throw new IllegalArgumentException("A senha preecisa de no mínimo 6 caracteres!");
         }
 
         String emailFormatado = c.getEmailCidadao().trim().toLowerCase();
 
         if(repositorio.buscarPorEmail(emailFormatado) != null){
-            throw new ResponseStatusException(HttpStatus.CONFLICT,"E-mail já cadastrado.");
+            throw new IllegalStateException("E-mail já cadastrado.");
         }
     }
 
     public Cidadao loginAutenticacao(String email, String senha){
         if(email == null || email.isBlank() || senha == null || senha.isEmpty()){
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Preencha os campos vazios.");
+            throw new IllegalArgumentException("Preencha os campos vazios.");
         }
 
         Cidadao cidadao = repositorio.buscarPorEmail(email.trim().toLowerCase());
         if(cidadao == null || !encoder.matches(senha, cidadao.getSenha())){
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Email ou senha incorretos.");
+            throw new SecurityException("Email ou senha incorretos.");
         }
         return cidadao;
     }
@@ -50,7 +52,7 @@ public class CidadaoService {
     public Cidadao buscarPorId(int id) {
         Cidadao cidadao = repositorio.buscarPorId(id);
         if (cidadao == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Cidadao nao encontrado: " + id);
+            throw new NoSuchElementException("Cidadao nao encontrado: " + id);
         }
         cidadao.setSenha(null);
         return cidadao;

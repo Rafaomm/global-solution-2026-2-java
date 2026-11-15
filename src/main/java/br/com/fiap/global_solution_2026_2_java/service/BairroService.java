@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 public class BairroService {
 
@@ -22,7 +23,7 @@ public class BairroService {
     public Bairro buscar(int id) {
         Bairro bairro = repositorio.buscarBairro(id);
         if (bairro == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Bairro nao encontrado: " + id);
+            throw new NoSuchElementException("Bairro nao encontrado: " + id);
         }
         return bairro;
     }

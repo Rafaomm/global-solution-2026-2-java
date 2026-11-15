@@ -6,6 +6,8 @@ import br.com.fiap.global_solution_2026_2_java.model.Ocorrencia;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.NoSuchElementException;
+
 public class ApoioService {
 
     private final ApoioRepositorio repositorio;
@@ -25,13 +27,13 @@ public class ApoioService {
         cidadaoService.buscarPorId(idCidadao);
 
         if (ocorrencia.getIdCidadao() == idCidadao) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Voce nao pode apoiar a propria ocorrencia");
+            throw new IllegalStateException("Voce nao pode apoiar a propria ocorrencia");
         }
         if (OcorrenciaService.RESOLVIDA.equals(ocorrencia.getStatus())) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Ocorrencia ja resolvida nao recebe novos apoios");
+            throw new IllegalStateException("Ocorrencia ja resolvida nao recebe novos apoios");
         }
         if (repositorio.existe(idOcorrencia, idCidadao)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Voce ja apoiou esta ocorrencia");
+            throw new IllegalStateException("Voce ja apoiou esta ocorrencia");
         }
 
         Apoio apoio = new Apoio();
@@ -43,7 +45,7 @@ public class ApoioService {
 
     public void remover(int idApoio) {
         if (repositorio.buscarApoio(idApoio) == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Apoio nao encontrado: " + idApoio);
+            throw new NoSuchElementException("Apoio nao encontrado: " + idApoio);
         }
         repositorio.remover(idApoio);
     }

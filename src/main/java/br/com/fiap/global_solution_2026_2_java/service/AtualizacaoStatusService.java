@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 public class AtualizacaoStatusService {
 
@@ -26,21 +27,20 @@ public class AtualizacaoStatusService {
         Ocorrencia ocorrencia = ocorrenciaService.buscar(idOcorrencia);
 
         if (atualizacao == null || atualizacao.getStatusNovo() == null || atualizacao.getStatusNovo().isBlank()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Informe o novo status");
+            throw new IllegalArgumentException("Informe o novo status");
         }
         String novo = atualizacao.getStatusNovo().trim().toUpperCase();
         if (!FLUXO.contains(novo)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Status invalido: " + atualizacao.getStatusNovo());
+            throw new IllegalArgumentException("Status invalido: " + atualizacao.getStatusNovo());
         }
         if (atualizacao.getAtualizacao() != null && atualizacao.getAtualizacao().length() > 300) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A atualizacao deve ter no maximo 300 caracteres");
+            throw new IllegalArgumentException("A atualizacao deve ter no maximo 300 caracteres");
         }
 
         int posAtual = FLUXO.indexOf(ocorrencia.getStatus());
         int posNovo = FLUXO.indexOf(novo);
         if (posNovo != posAtual + 1) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT,
-                    "Transicao invalida: " + ocorrencia.getStatus() + " -> " + novo);
+            throw new IllegalStateException("Transicao invalida: " + ocorrencia.getStatus() + " -> " + novo);
         }
 
         atualizacao.setIdOcorrencia(idOcorrencia);
