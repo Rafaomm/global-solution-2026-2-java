@@ -2,9 +2,7 @@ package br.com.fiap.global_solution_2026_2_java.service;
 
 import br.com.fiap.global_solution_2026_2_java.model.Cidadao;
 import br.com.fiap.global_solution_2026_2_java.model.CidadaoRepositorio;
-import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.NoSuchElementException;
 
