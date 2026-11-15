@@ -3,9 +3,6 @@ package br.com.fiap.global_solution_2026_2_java.service;
 import br.com.fiap.global_solution_2026_2_java.model.AtualizacaoStatus;
 import br.com.fiap.global_solution_2026_2_java.model.AtualizacaoStatusRepositorio;
 import br.com.fiap.global_solution_2026_2_java.model.Ocorrencia;
-import org.springframework.http.HttpStatus;
-import org.springframework.web.server.ResponseStatusException;
-
 import java.util.List;
 import java.util.NoSuchElementException;
 
