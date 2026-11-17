@@ -4,7 +4,7 @@ import java.util.List;
 
 public interface OcorrenciaRepositorio {
     void registrar(Ocorrencia ocorrencia);
-    List<Ocorrencia> listaOcorrencias();
+    List<Ocorrencia> listaOcorrencias(String status, boolean ordenarPorPrioridade);
     Ocorrencia buscarOcorrencia(int id);
     void atualizar(Ocorrencia ocorrencia);
     void excluir(int id);

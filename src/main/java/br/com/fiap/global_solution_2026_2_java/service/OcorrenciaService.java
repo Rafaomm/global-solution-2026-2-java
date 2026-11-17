@@ -9,42 +9,52 @@ import java.util.NoSuchElementException;
 public class OcorrenciaService {
 
     public static final String ABERTA = "ABERTA";
+    public static final String EM_ANALISE = "EM_ANALISE";
+    public static final String EM_ATENDIMENTO = "EM_ATENDIMENTO";
     public static final String RESOLVIDA = "RESOLVIDA";
-    private static final List<String> STATUS_VALIDOS =
-            List.of("ABERTA", "EM_ANALISE", "EM_ANDAMENTO", "RESOLVIDA");
+    public static final String CANCELADA = "CANCELADA";
+    public static final List<String> STATUS_VALIDOS =
+            List.of(ABERTA, EM_ANALISE, EM_ATENDIMENTO, RESOLVIDA, CANCELADA);
 
     private final OcorrenciaRepositorio repositorio;
-    private final CidadaoService cidadaoService;
+    private final UsuarioService usuarioService;
     private final BairroService bairroService;
     private final CategoriaService categoriaService;
 
     public OcorrenciaService(OcorrenciaRepositorio repositorio,
-                             CidadaoService cidadaoService,
+                             UsuarioService usuarioService,
                              BairroService bairroService,
                              CategoriaService categoriaService) {
         this.repositorio = repositorio;
-        this.cidadaoService = cidadaoService;
+        this.usuarioService = usuarioService;
         this.bairroService = bairroService;
         this.categoriaService = categoriaService;
     }
 
-    public Ocorrencia registrar(Ocorrencia ocorrencia) {
-        if (ocorrencia.getTitulo() == null || ocorrencia.getTitulo().isBlank() || ocorrencia.getTitulo().length() > 120) {
-            throw new IllegalArgumentException("Titulo obrigatorio (ate 120 caracteres)");
+    private void validar(Ocorrencia o) {
+        if (o.getDescricao() == null || o.getDescricao().isBlank() || o.getDescricao().length() > 500) {
+            throw new IllegalArgumentException("Descricao obrigatoria (ate 500 caracteres)");
         }
-        if (ocorrencia.getDescricao() != null && ocorrencia.getDescricao().length() > 500) {
-            throw new IllegalArgumentException("Descricao deve ter no maximo 500 caracteres");
+        if (o.getLogradouro() == null || o.getLogradouro().isBlank() || o.getLogradouro().length() > 120) {
+            throw new IllegalArgumentException("Logradouro obrigatorio (ate 120 caracteres)");
         }
-        if (ocorrencia.getEndereco() == null || ocorrencia.getEndereco().isBlank() || ocorrencia.getEndereco().length() > 200) {
-            throw new IllegalArgumentException("Endereco obrigatorio (ate 200 caracteres)");
+        if (o.getNumero() != null && o.getNumero().length() > 15) {
+            throw new IllegalArgumentException("Numero deve ter no maximo 15 caracteres");
         }
-        if (ocorrencia.getBairro() == null) {
+        if (o.getReferencia() != null && o.getReferencia().length() > 150) {
+            throw new IllegalArgumentException("Referencia deve ter no maximo 150 caracteres");
+        }
+        if (o.getBairro() == null) {
             throw new IllegalArgumentException("Bairro obrigatorio");
         }
-        if (ocorrencia.getCategoria() == null) {
+        if (o.getCategoria() == null) {
             throw new IllegalArgumentException("Categoria obrigatoria");
         }
-        cidadaoService.buscarPorId(ocorrencia.getIdCidadao());
+    }
+
+    public Ocorrencia registrar(Ocorrencia ocorrencia) {
+        validar(ocorrencia);
+        usuarioService.buscarPorId(ocorrencia.getIdUsuario());
         ocorrencia.setBairro(bairroService.buscar(ocorrencia.getBairro().getIdBairro()));
         ocorrencia.setCategoria(categoriaService.buscar(ocorrencia.getCategoria().getIdCategoria()));
 
@@ -52,14 +62,16 @@ public class OcorrenciaService {
         return buscar(ocorrencia.getIdOcorrencia());
     }
 
-    public List<Ocorrencia> listar(String status) {
+    public List<Ocorrencia> listar(String status, String ordenar) {
+        String statusFiltro = null;
         if (status != null && !status.isBlank()) {
-            String statusFiltro = status.trim().toUpperCase();
+            statusFiltro = status.trim().toUpperCase();
             if (!STATUS_VALIDOS.contains(statusFiltro)) {
                 throw new IllegalArgumentException("Status invalido: " + status);
             }
         }
-        return repositorio.listaOcorrencias();
+        boolean porPrioridade = "prioridade".equalsIgnoreCase(ordenar);
+        return repositorio.listaOcorrencias(statusFiltro, porPrioridade);
     }
 
     public Ocorrencia buscar(int id) {
@@ -72,34 +84,35 @@ public class OcorrenciaService {
 
     public Ocorrencia atualizar(int id, Ocorrencia o) {
         Ocorrencia existente = buscar(id);
-        if (RESOLVIDA.equals(existente.getStatus())) {
-            throw new IllegalStateException("Ocorrencia resolvida nao pode mais ser alterada");
+        if (existente.getIdUsuario() != o.getIdUsuario()) {
+            throw new IllegalStateException("Somente o autor pode alterar a ocorrencia");
         }
-        if (o == null || o.getBairro() == null || o.getCategoria() == null) {
-            throw new IllegalStateException("Informe bairro e categoria");
+        if (RESOLVIDA.equals(existente.getStatus()) || CANCELADA.equals(existente.getStatus())) {
+            throw new IllegalStateException("Ocorrencia " + existente.getStatus() + " nao pode mais ser alterada");
         }
-        if (o.getEndereco() == null || o.getEndereco().isBlank() || o.getEndereco().length() > 200) {
-            throw new IllegalStateException("Endereco obrigatorio (ate 200 caracteres)");
-        }
+        validar(o);
 
         existente.setBairro(bairroService.buscar(o.getBairro().getIdBairro()));
         existente.setCategoria(categoriaService.buscar(o.getCategoria().getIdCategoria()));
-        existente.setEndereco(o.getEndereco());
+        existente.setDescricao(o.getDescricao());
+        existente.setLogradouro(o.getLogradouro());
+        existente.setNumero(o.getNumero());
+        existente.setReferencia(o.getReferencia());
 
         repositorio.atualizar(existente);
         return buscar(id);
     }
 
-    public void excluir(int id, int idCidadao) {
+    public void excluir(int id, int idUsuario) {
         Ocorrencia existente = buscar(id);
-        if (existente.getIdCidadao() != idCidadao) {
+        if (existente.getIdUsuario() != idUsuario) {
             throw new IllegalStateException("Somente o autor pode excluir a ocorrencia");
         }
         if (!ABERTA.equals(existente.getStatus())) {
             throw new IllegalStateException("So e possivel excluir ocorrencias ABERTAS");
         }
-        if (existente.getQtdApoio() > 0) {
-            throw new IllegalStateException("Ocorrencia com apoio nao pode ser excluida");
+        if (existente.getQtdConfirmacoes() > 0) {
+            throw new IllegalStateException("Ocorrencia com confirmacoes nao pode ser excluida");
         }
         repositorio.excluir(id);
     }
