@@ -1,6 +1,7 @@
 package br.com.fiap.global_solution_2026_2_java.service;
 
 import br.com.fiap.global_solution_2026_2_java.model.Bairro;
+import br.com.fiap.global_solution_2026_2_java.model.BairroRanking;
 import br.com.fiap.global_solution_2026_2_java.model.BairroRepositorio;
 
 import java.util.List;
@@ -24,5 +25,9 @@ public class BairroService {
             throw new NoSuchElementException("Bairro nao encontrado: " + id);
         }
         return bairro;
+    }
+
+    public List<BairroRanking> ranking() {
+        return repositorio.ranking();
     }
 }

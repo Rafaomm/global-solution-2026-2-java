@@ -5,4 +5,5 @@ import java.util.List;
 public interface BairroRepositorio {
     List<Bairro> listaBairros();
     Bairro buscarBairro(int id);
+    List<BairroRanking> ranking();
 }

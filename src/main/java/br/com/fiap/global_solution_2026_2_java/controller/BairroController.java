@@ -2,6 +2,7 @@ package br.com.fiap.global_solution_2026_2_java.controller;
 
 import br.com.fiap.global_solution_2026_2_java.infra.dao.BairroDao;
 import br.com.fiap.global_solution_2026_2_java.model.Bairro;
+import br.com.fiap.global_solution_2026_2_java.model.BairroRanking;
 import br.com.fiap.global_solution_2026_2_java.model.BairroRepositorio;
 import br.com.fiap.global_solution_2026_2_java.service.BairroService;
 import org.springframework.http.HttpStatus;
@@ -33,10 +34,15 @@ public class BairroController {
 
     @GetMapping("/{id}")
     public ResponseEntity<?> buscarBairro(@PathVariable int id) {
-        try{
-            return  ResponseEntity.ok(bairroService.buscar(id));
-        }catch(NoSuchElementException e){
+        try {
+            return ResponseEntity.ok(bairroService.buscar(id));
+        } catch (NoSuchElementException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("erro", e.getMessage()));
         }
+    }
+
+    @GetMapping("/ranking")
+    public ResponseEntity<List<BairroRanking>> ranking() {
+        return ResponseEntity.ok(bairroService.ranking());
     }
 }

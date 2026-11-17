@@ -2,6 +2,7 @@ package br.com.fiap.global_solution_2026_2_java.controller;
 
 import br.com.fiap.global_solution_2026_2_java.infra.dao.UsuarioDao;
 import br.com.fiap.global_solution_2026_2_java.model.Usuario;
+import br.com.fiap.global_solution_2026_2_java.model.UsuarioRepositorio;
 import br.com.fiap.global_solution_2026_2_java.service.UsuarioService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,7 +18,8 @@ public class UsuarioController {
     private final UsuarioService usuarioService;
 
     public UsuarioController() {
-        usuarioService = new UsuarioService(new UsuarioDao());
+        UsuarioRepositorio usuarioRepositorio = new UsuarioDao();
+        usuarioService = new UsuarioService(usuarioRepositorio);
     }
 
     @PostMapping
