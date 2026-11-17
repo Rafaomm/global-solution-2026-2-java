@@ -33,6 +33,14 @@ public class CidadaoService {
         if(repositorio.buscarPorEmail(emailFormatado) != null){
             throw new IllegalStateException("E-mail já cadastrado.");
         }
+
+        if (c.getBairro() != null) {
+            c.setBairro(bairroService.buscar(c.getBairro().getIdBairro()));
+        }
+
+        c.setEmailCidadao(emailFormatado);
+        c.setSenha(encoder.encode(c.getSenha()));
+        repositorio.cadastrar(c);
     }
 
     public Cidadao loginAutenticacao(String email, String senha){

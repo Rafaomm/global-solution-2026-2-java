@@ -33,6 +33,10 @@ public class CidadaoController {
                     ("nomeCidadao", cidadao.getNomeCidadao(), "email", cidadao.getEmailCidadao()));
         }catch(IllegalArgumentException e){
             return ResponseEntity.badRequest().body(Map.of("erro", e.getMessage()));
+        }catch (NoSuchElementException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("erro", e.getMessage()));
+        } catch (IllegalStateException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("erro", e.getMessage()));
         }
     }
 
