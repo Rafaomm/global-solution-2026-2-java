@@ -1,5 +1,7 @@
 package br.com.fiap.global_solution_2026_2_java.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.time.LocalDate;
 
 public class Cidadao {
@@ -9,6 +11,7 @@ public class Cidadao {
     private String emailCidadao;
     private String senha;
     private Bairro bairro;
+    @JsonProperty
     private LocalDate dataCadastro;
 
 
@@ -50,10 +53,6 @@ public class Cidadao {
 
     public void setBairro(Bairro bairro) {
         this.bairro = bairro;
-    }
-
-    public LocalDate getDataCadastro() {
-        return dataCadastro;
     }
 
     public void setDataCadastro(LocalDate dataCadastro) {

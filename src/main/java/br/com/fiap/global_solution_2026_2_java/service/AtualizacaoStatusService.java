@@ -4,7 +4,6 @@ import br.com.fiap.global_solution_2026_2_java.model.AtualizacaoStatus;
 import br.com.fiap.global_solution_2026_2_java.model.AtualizacaoStatusRepositorio;
 import br.com.fiap.global_solution_2026_2_java.model.Ocorrencia;
 import java.util.List;
-import java.util.NoSuchElementException;
 
 public class AtualizacaoStatusService {
 

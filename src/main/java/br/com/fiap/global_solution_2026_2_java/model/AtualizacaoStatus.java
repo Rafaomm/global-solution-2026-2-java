@@ -8,7 +8,9 @@ public class AtualizacaoStatus {
 
     private int idAtualizacao;
     private int idOcorrencia;
+    @JsonProperty
     private int idOrgao;
+    @JsonProperty
     private String statusAnterior;
     private String statusNovo;
     private String atualizacao;
@@ -32,10 +34,6 @@ public class AtualizacaoStatus {
 
     public void setIdOrgao(int idOrgao) {
         this.idOrgao = idOrgao;
-    }
-
-    public String getStatusAnterior() {
-        return statusAnterior;
     }
 
     public void setStatusAnterior(String statusAnterior) {
