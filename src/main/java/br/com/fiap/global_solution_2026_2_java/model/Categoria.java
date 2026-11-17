@@ -6,30 +6,15 @@ public class Categoria {
 
     private int idCategoria;
     @JsonProperty
-    private String nomeCategoria;
+    private String nome;
     @JsonProperty
-    private String descricaoCategoria;
-    @JsonProperty
-    private int idOrgao;
+    private int gravidade;
 
-    public int getIdCategoria() {
-        return idCategoria;
-    }
+    public int getIdCategoria() { return idCategoria; }
+    public void setIdCategoria(int idCategoria) { this.idCategoria = idCategoria; }
 
-    public void setIdCategoria(int idCategoria) {
-        this.idCategoria = idCategoria;
-    }
+    public void setNome(String nome) { this.nome = nome; }
 
-    public void setNomeCategoria(String nomeCategoria) {
-        this.nomeCategoria = nomeCategoria;
-    }
-
-    public void setDescricaoCategoria(String descricaoCategoria) {
-        this.descricaoCategoria = descricaoCategoria;
-    }
-
-    public void setIdOrgao(int idOrgao) {
-        this.idOrgao = idOrgao;
-    }
+    public void setGravidade(int gravidade) { this.gravidade = gravidade; }
 
 }

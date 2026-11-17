@@ -15,42 +15,35 @@ public class CategoriaDao implements CategoriaRepositorio {
 
     private Categoria mapear(ResultSet rs) throws SQLException {
         Categoria c = new Categoria();
-        c.setIdCategoria(rs.getInt("id_categoria"));
-        c.setNomeCategoria(rs.getString("nome"));
-        c.setDescricaoCategoria(rs.getString("descricao"));
-        c.setIdOrgao(rs.getInt("id_orgao"));
+        c.setIdCategoria(rs.getInt("cd_categoria"));
+        c.setNome(rs.getString("nm_categoria"));
+        c.setGravidade(rs.getInt("nr_gravidade"));
         return c;
     }
 
     public List<Categoria> listaCategorias() {
         List<Categoria> categorias = new ArrayList<>();
-        String select = "SELECT * FROM tb_categoria ORDER BY nome";
-        try(Connection conexao = new ConnectionFactory().obterConexao();
-            PreparedStatement stmt = conexao.prepareStatement(select))
-        {
-            ResultSet rs = stmt.executeQuery();
-            while (rs.next()) {
-                categorias.add(mapear(rs));
-            }
-        }catch(SQLException e){
+        String sql = "SELECT cd_categoria, nm_categoria, nr_gravidade FROM tb_zela_categoria ORDER BY nm_categoria";
+        try (Connection con = new ConnectionFactory().obterConexao();
+             PreparedStatement stmt = con.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
+            while (rs.next()) categorias.add(mapear(rs));
+        } catch (SQLException e) {
             throw new RuntimeException(e);
         }
         return categorias;
     }
 
     public Categoria buscarCategoria(int id) {
-        String select = "SELECT * FROM tb_categoria WHERE id_categoria = ?";
-        try(Connection conexao = new ConnectionFactory().obterConexao();
-            PreparedStatement stmt = conexao.prepareStatement(select))
-        {
+        String sql = "SELECT cd_categoria, nm_categoria, nr_gravidade FROM tb_zela_categoria WHERE cd_categoria = ?";
+        try (Connection con = new ConnectionFactory().obterConexao();
+             PreparedStatement stmt = con.prepareStatement(sql)) {
             stmt.setInt(1, id);
-            ResultSet rs = stmt.executeQuery();
-            if (rs.next()) {
-                return mapear(rs);
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next() ? mapear(rs) : null;
             }
-        }catch(SQLException e){
+        } catch (SQLException e) {
             throw new RuntimeException(e);
         }
-        return null;
     }
 }
