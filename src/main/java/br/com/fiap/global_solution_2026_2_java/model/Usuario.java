@@ -1,17 +1,19 @@
 package br.com.fiap.global_solution_2026_2_java.model;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class Usuario {
 
     public static final String MORADOR = "MORADOR";
     public static final String PREFEITURA = "PREFEITURA";
 
-    @JsonProperty
     private int idUsuario;
     private String nome;
     private String email;
     private String perfil;
+
+    public int getIdUsuario() {
+        return idUsuario;
+    }
 
     public void setIdUsuario(int idUsuario) { this.idUsuario = idUsuario; }
 
