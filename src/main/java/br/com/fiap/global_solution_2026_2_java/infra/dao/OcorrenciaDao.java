@@ -53,7 +53,6 @@ public class OcorrenciaDao implements OcorrenciaRepositorio {
         return o;
     }
 
-    /** Insere a ocorrencia ABERTA e o primeiro historico (exigido pelo CHECK de transicao), na mesma transacao. */
     public void registrar(Ocorrencia o) {
         String insertOcorrencia =
                 "INSERT INTO tb_zela_ocorrencia (cd_ocorrencia, cd_usuario, cd_bairro, cd_categoria, " +

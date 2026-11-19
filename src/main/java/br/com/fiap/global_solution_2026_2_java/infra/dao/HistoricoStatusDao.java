@@ -26,36 +26,58 @@ public class HistoricoStatusDao implements HistoricoStatusRepositorio {
     }
 
     public void registrar(HistoricoStatus h) {
+        String sequencia =
+                "SELECT sq_tb_zela_historico_status.NEXTVAL FROM DUAL";
+
         String insert =
-                "INSERT INTO tb_zela_historico_status (cd_historico, cd_ocorrencia, cd_usuario, " +
+                "INSERT INTO tb_zela_historico_status " +
+                        "(cd_historico, cd_ocorrencia, cd_usuario, " +
                         "st_anterior, st_novo, dt_alteracao, ds_observacao) " +
-                        "SELECT sq_tb_zela_historico_status.NEXTVAL, o.cd_ocorrencia, ?, o.st_ocorrencia, ?, SYSDATE, ? " +
+                        "SELECT ?, o.cd_ocorrencia, ?, o.st_ocorrencia, ?, SYSDATE, ? " +
                         "FROM tb_zela_ocorrencia o WHERE o.cd_ocorrencia = ?";
+
         String update =
                 "UPDATE tb_zela_ocorrencia SET st_ocorrencia = ?, " +
-                        "dt_resolucao = CASE WHEN ? = 'RESOLVIDA' THEN SYSDATE ELSE NULL END " +
+                        "dt_resolucao = CASE WHEN ? = 'RESOLVIDA' " +
+                        "THEN SYSDATE ELSE NULL END " +
                         "WHERE cd_ocorrencia = ?";
 
         try (Connection con = new ConnectionFactory().obterConexao()) {
             try {
                 con.setAutoCommit(false);
-                try (PreparedStatement ins = con.prepareStatement(insert, new String[]{"cd_historico"})) {
-                    ins.setInt(1, h.getIdUsuario());
-                    ins.setString(2, h.getStatusNovo());
-                    ins.setString(3, h.getObservacao());
-                    ins.setInt(4, h.getIdOcorrencia());
-                    if (ins.executeUpdate() == 0)
-                        throw new IllegalArgumentException("Ocorrencia nao encontrada");
-                    try (ResultSet rs = ins.getGeneratedKeys()) {
-                        if (rs.next()) h.setIdHistorico(rs.getInt(1));
+
+                int idHistorico;
+                try (PreparedStatement seq = con.prepareStatement(sequencia);
+                     ResultSet rs = seq.executeQuery()) {
+                    if (!rs.next()) {
+                        throw new SQLException(
+                                "Não foi possível gerar o ID do histórico");
+                    }
+                    idHistorico = rs.getInt(1);
+                }
+                try (PreparedStatement ins = con.prepareStatement(insert)) {
+                    ins.setInt(1, idHistorico);
+                    ins.setInt(2, h.getIdUsuario());
+                    ins.setString(3, h.getStatusNovo());
+                    ins.setString(4, h.getObservacao());
+                    ins.setInt(5, h.getIdOcorrencia());
+
+                    if (ins.executeUpdate() == 0) {
+                        throw new IllegalArgumentException(
+                                "Ocorrência não encontrada");
                     }
                 }
                 try (PreparedStatement upd = con.prepareStatement(update)) {
                     upd.setString(1, h.getStatusNovo());
                     upd.setString(2, h.getStatusNovo());
                     upd.setInt(3, h.getIdOcorrencia());
-                    upd.executeUpdate();
+
+                    if (upd.executeUpdate() == 0) {
+                        throw new IllegalArgumentException(
+                                "Ocorrência não encontrada");
+                    }
                 }
+                h.setIdHistorico(idHistorico);
                 con.commit();
             } catch (SQLException | RuntimeException e) {
                 con.rollback();
